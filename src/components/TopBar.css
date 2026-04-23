@@ -1,0 +1,14 @@
+/* TopBar */
+.topbar {
+  background: var(--primary);
+  color: var(--white);
+  padding: 10px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.topbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.topbar-text { letter-spacing: 0.05em; }

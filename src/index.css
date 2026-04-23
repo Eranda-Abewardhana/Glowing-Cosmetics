@@ -1,0 +1,176 @@
+/* ============================
+   GLOWING — Cosmetics & Beauty
+   Global Design System
+   ============================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  --primary: #4e7661;
+  --primary-light: #5d8d74;
+  --secondary: #357284;
+  --accent: #000000;
+  --text: #7e7e7e;
+  --heading: #000000;
+  --border: #eeeeee;
+  --bg-light: #f8f8f8;
+  --bg-gray: #edf1f0;
+  --white: #ffffff;
+  --font: 'Urbanist', sans-serif;
+  --transition: 0.3s ease;
+  --shadow: 0 8px 30px rgba(0,0,0,0.08);
+  --radius: 4px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 15px; }
+
+body {
+  font-family: var(--font);
+  font-weight: 500;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+ul { list-style: none; }
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading);
+  font-family: var(--font);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 32px;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.btn-dark {
+  background: var(--accent);
+  color: var(--white);
+  border: 2px solid var(--accent);
+}
+.btn-dark:hover { background: var(--primary); border-color: var(--primary); }
+
+.btn-light {
+  background: var(--white);
+  color: var(--accent);
+  border: 2px solid var(--white);
+}
+.btn-light:hover { background: var(--primary); color: var(--white); border-color: var(--primary); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.btn-outline:hover { background: var(--accent); color: var(--white); }
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
+  border: 2px solid var(--primary);
+}
+.btn-primary:hover { background: var(--primary-light); border-color: var(--primary-light); }
+
+/* ---- Section spacing ---- */
+.section { padding: 90px 0; }
+.section-sm { padding: 60px 0; }
+
+/* ---- Section heading ---- */
+.section-heading { text-align: center; margin-bottom: 50px; }
+.section-heading h2 { font-size: 36px; margin-bottom: 10px; }
+.section-heading p { color: var(--text); font-size: 16px; }
+
+/* ---- Star rating ---- */
+.stars { color: #f5c518; font-size: 14px; letter-spacing: 2px; }
+
+/* ---- Badge ---- */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  color: var(--white);
+  background: var(--primary);
+}
+.badge-sale { background: #c0392b; }
+
+/* ---- Page header ---- */
+.page-header {
+  background: var(--bg-light);
+  padding: 50px 0;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.page-header h1 { font-size: 36px; margin-bottom: 8px; }
+.page-header .breadcrumb {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+.page-header .breadcrumb a:hover { color: var(--primary); }
+
+/* ---- Scroll reveal animation ---- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { animation: fadeInUp 0.6s ease forwards; }
+
+/* ---- Back to top ---- */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 42px;
+  height: 42px;
+  background: var(--accent);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 18px;
+  z-index: 999;
+  transition: background var(--transition);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.back-to-top:hover { background: var(--primary); }
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .section { padding: 60px 0; }
+  .section-heading h2 { font-size: 28px; }
+}
